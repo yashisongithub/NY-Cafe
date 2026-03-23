@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NY Cafe - Premium Coffee & Dining</title>
+    <meta name="description" content="Experience the authentic New York coffee house experience with NY Cafe. Premium coffee, artisanal pastries, and an unforgettable atmosphere.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+    --bg-dark: #0f1115;
+    --bg-darker: #07080a;
+    --text-primary: #f5f5f7;
+    --text-secondary: #a0a0a5;
+    --accent-gold: #d4af37;
+    --accent-gold-hover: #f1cf5b;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .logo, .footer-brand {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Typography & Layout */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+.section-padding {
+    padding: 100px 0;
+}
+
+.section-title {
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--accent-gold);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s forwards;
+}
+
+/* Glassmorphism Panel */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    transition: var(--transition-smooth);
+}
+
+.navbar.scrolled {
+    background: rgba(15, 17, 21, 0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 1rem 5%;
+}
+
+.logo {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: var(--transition-smooth);
+    position: relative;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 1px;
+    bottom: -4px;
+    left: 0;
+    background-color: var(--accent-gold);
+    transition: var(--transition-smooth);
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--text-primary);
+}
+
+.nav-links a:hover::after, .nav-links a.active::after {
+    width: 100%;
+}
+
+.btn-nav {
+    border: 1px solid var(--accent-gold);
+    padding: 0.6rem 1.2rem;
+    border-radius: 30px;
+    color: var(--accent-gold) !important;
+}
+
+.btn-nav::after {
+    display: none;
+}
+
+.btn-nav:hover {
+    background: var(--accent-gold);
+    color: var(--bg-dark) !important;
+}
+
+/* Mobile Nav */
+.hamburger {
+    display: none;
+    cursor: pointer;
+}
+
+.hamburger .bar {
+    width: 25px;
+    height: 2px;
+    background-color: var(--text-primary);
+    margin: 5px 0;
+    transition: 0.3s;
+}
+
+/* Buttons */
+.btn-primary, .btn-secondary {
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 30px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-primary {
+    background: var(--accent-gold);
+    color: var(--bg-dark);
+}
+
+.btn-primary:hover {
+    background: var(--accent-gold-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--glass-border);
+}
+
+.btn-secondary:hover {
+    background: var(--glass-bg);
+    border-color: var(--accent-gold);
+    transform: translateY(-3px);
+}
+
+.w-100 {
+    width: 100%;
+}
+
+/* View Sections */
+.view-section {
+    display: none;
+    min-height: 100vh;
+}
+
+.view-section.active {
+    display: block;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Home Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(circle at center, rgba(15,17,21,0.4) 0%, var(--bg-dark) 100%),
+                url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+    position: relative;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+.hero h1 {
+    font-size: 5vw;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    color: #fff;
+}
+
+.hero p {
+    font-size: 1.25rem;
+    color: #eee;
+    margin-bottom: 2.5rem;
+}
+
+.hero button {
+    margin: 0 10px;
+}
+
+/* Menu Section */
+#menu {
+    background-color: var(--bg-darker);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 4rem;
+}
+
+.menu-category h3 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--accent-gold);
+    color: var(--text-primary);
+}
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--glass-border);
+    transition: var(--transition-smooth);
+}
+
+.menu-item:hover {
+    transform: translateX(10px);
+}
+
+.item-info h4 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.item-info p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: var(--accent-gold);
+    font-weight: 600;
+}
+
+/* About Section */
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.about-text p {
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+}
+
+.about-image {
+    height: 500px;
+    border-radius: 16px;
+    background: url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=800&q=80') center/cover no-repeat;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Reservations Section */
+.reservation-wrapper {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-row {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.half {
+    flex: 1;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    transition: var(--transition-smooth);
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent-gold);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+input::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
+select option {
+    background: var(--bg-dark);
+    color: var(--text-primary);
+}
+
+.message {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.message.success {
+    background: rgba(46, 204, 113, 0.1);
+    color: #2ecc71;
+    border: 1px solid rgba(46, 204, 113, 0.3);
+}
+
+.message.error {
+    background: rgba(231, 76, 60, 0.1);
+    color: #e74c3c;
+    border: 1px solid rgba(231, 76, 60, 0.3);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Footer */
+footer {
+    background-color: var(--bg-darker);
+    padding: 3rem 5%;
+    border-top: 1px solid var(--glass-border);
+    text-align: center;
+}
+
+.footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+footer p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.social-links a {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: var(--transition-smooth);
+}
+
+.social-links a:hover {
+    color: var(--accent-gold);
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .hero h1 { font-size: 4rem; }
+    .about-content { grid-template-columns: 1fr; }
+    .about-image { height: 400px; margin-top: 2rem; }
+}
+
+@media (max-width: 768px) {
+    .hamburger { display: block; }
+    
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100vh;
+        width: 70%;
+        background: var(--bg-darker);
+        flex-direction: column;
+        justify-content: center;
+        border-left: 1px solid var(--glass-border);
+        transition: 0.4s ease-in-out;
+    }
+    
+    .nav-links.active {
+        right: 0;
+    }
+    
+    .hero h1 { font-size: 3rem; }
+    .hero button { margin: 10px; width: 100%; }
+    .form-row { flex-direction: column; gap: 0; }
+}
+
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">NY CAFE</div>
+        <ul class="nav-links">
+            <li><a href="#" class="active" data-target="home">Home</a></li>
+            <li><a href="#" data-target="menu">Menu</a></li>
+            <li><a href="#" data-target="about">About</a></li>
+            <li><a href="#" class="btn-nav" data-target="reservations">Reserve a Table</a></li>
+        </ul>
+        <div class="hamburger">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <!-- Home Section -->
+        <section id="home" class="view-section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Experience the Taste of New York</h1>
+                    <p>Premium coffee, artisanal pastries, and an unforgettable atmosphere.</p>
+                    <button class="btn-primary" data-target="menu">Explore Menu</button>
+                    <button class="btn-secondary" data-target="reservations">Book a Table</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section id="menu" class="view-section hidden">
+            <div class="container section-padding">
+                <h2 class="section-title">Our Menu</h2>
+                <div class="menu-grid">
+                    <div class="menu-category">
+                        <h3>Coffee</h3>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>NY Espresso</h4>
+                                <p>Double shot of our signature roast</p>
+                            </div>
+                            <span class="price">$4.50</span>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Manhattan Mocha</h4>
+                                <p>Rich chocolate, espresso & steamed milk</p>
+                            </div>
+                            <span class="price">$5.50</span>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Brooklyn Brew</h4>
+                                <p>Cold-brewed over 24 hours</p>
+                            </div>
+                            <span class="price">$6.00</span>
+                        </div>
+                    </div>
+                    <div class="menu-category">
+                        <h3>Pastries & Bites</h3>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Classic Croissant</h4>
+                                <p>Flaky butter croissant baked daily</p>
+                            </div>
+                            <span class="price">$4.00</span>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Avocado Toast</h4>
+                                <p>Sourdough, smashed avocado, chili flakes</p>
+                            </div>
+                            <span class="price">$12.00</span>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>NY Cheesecake Slice</h4>
+                                <p>Classic recipe with berry compote</p>
+                            </div>
+                            <span class="price">$8.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="view-section hidden">
+            <div class="container section-padding">
+                <div class="about-content">
+                    <div class="about-text text-reveal">
+                        <h2 class="section-title">Our Story</h2>
+                        <p>Founded in the heart of the city, NY Cafe is dedicated to bringing the authentic New York coffee house experience to you. We source the finest beans globally and roast them with precision.</p>
+                        <p>Every cup we pour and every plate we serve is a testament to our passion for quality, community, and the timeless art of hospitality.</p>
+                    </div>
+                    <div class="about-image glass-panel">
+                        <!-- Image set via CSS background -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reservations Section -->
+        <section id="reservations" class="view-section hidden">
+            <div class="container section-padding">
+                <h2 class="section-title">Reserve a Table</h2>
+                <div class="reservation-wrapper glass-panel">
+                    <form id="reservation-form">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" required placeholder="john@example.com">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label for="date">Date</label>
+                                <input type="date" id="date" required>
+                            </div>
+                            <div class="form-group half">
+                                <label for="time">Time</label>
+                                <input type="time" id="time" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="guests">Number of Guests</label>
+                            <select id="guests" required>
+                                <option value="1">1 Person</option>
+                                <option value="2" selected>2 People</option>
+                                <option value="3">3 People</option>
+                                <option value="4">4 People</option>
+                                <option value="5">5+ People</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="requests">Special Requests (Optional)</label>
+                            <textarea id="requests" rows="3" placeholder="Window seating, allergies, etc."></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary w-100">Confirm Reservation</button>
+                        <div id="form-message" class="hidden message"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">NY CAFE</div>
+            <p>&copy; <span id="year"></span> NY Cafe. All Rights Reserved.</p>
+            <div class="social-links">
+                <a href="#">Insta</a>
+                <a href="#">Fb</a>
+                <a href="#">X</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+    // Current Year for Footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Navigation and View Switching
+    const navLinks = document.querySelectorAll('.nav-links a, .hero button');
+    const sections = document.querySelectorAll('.view-section');
+    const navbar = document.querySelector('.navbar');
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('.nav-links');
+
+    // Handle Navbar Scrolled State
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+
+    // Mobile Menu Toggle
+    hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        navMenu.classList.toggle('active');
+        
+        // Animate hamburger to X
+        const bars = hamburger.querySelectorAll('.bar');
+        if (hamburger.classList.contains('active')) {
+            bars[0].style.transform = 'translateY(7px) rotate(45deg)';
+            bars[1].style.opacity = '0';
+            bars[2].style.transform = 'translateY(-7px) rotate(-45deg)';
+        } else {
+            bars[0].style.transform = 'none';
+            bars[1].style.opacity = '1';
+            bars[2].style.transform = 'none';
+        }
+    });
+
+    // View Routing via Vanilla JS
+    function switchView(targetId) {
+        // Hide all sections
+        sections.forEach(section => {
+            section.classList.remove('active');
+            setTimeout(() => {
+                if(!section.classList.contains('active')) {
+                    section.classList.add('hidden');
+                }
+            }, 600); // 600ms allows the fade out transition slightly to complete
+        });
+
+        // Show target section specifically
+        const targetSection = document.getElementById(targetId);
+        if(targetSection) {
+            targetSection.classList.remove('hidden');
+            // Tiny reflow to restart animation sequence safely
+            void targetSection.offsetWidth;
+            targetSection.classList.add('active');
+        }
+
+        // Update Nav Active State
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            if (link.dataset.target === targetId) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+
+        // Close mobile menu if open
+        if (navMenu.classList.contains('active')) {
+            hamburger.click();
+        }
+
+        // Scroll to top smoothly
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Attach click events to nav and buttons
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const target = link.dataset.target;
+            if (target) {
+                switchView(target);
+            }
+        });
+    });
+
+    // Initial View Handling from Hash (optional, supports direct links)
+    if(window.location.hash) {
+        const target = window.location.hash.substring(1);
+        if(document.getElementById(target)) {
+            switchView(target);
+        }
+    }
+
+    // Reservation Form Handling & Validation
+    const form = document.getElementById('reservation-form');
+    const formMessage = document.getElementById('form-message');
+
+    if (form) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Simple client-side extraction
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+
+            // Basic validation
+            if (name && email && date && time) {
+                // Simulate an API call
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+                submitBtn.textContent = 'Processing...';
+                submitBtn.disabled = true;
+
+                setTimeout(() => {
+                    formMessage.textContent = `Thank you, ${name}! Your reservation for ${date} at ${time} is confirmed. An email is sent to ${email}.`;
+                    formMessage.className = 'message success';
+                    formMessage.classList.remove('hidden');
+                    form.reset();
+                    
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                    
+                    // Hide success message after 5 seconds to keep form clean
+                    setTimeout(() => {
+                        formMessage.classList.add('hidden');
+                    }, 5000);
+                }, 1500);
+            } else {
+                formMessage.textContent = 'Please fill out all required fields.';
+                formMessage.className = 'message error';
+                formMessage.classList.remove('hidden');
+            }
+        });
+        
+        // Initialize minimum date logic to today
+        const dateInput = document.getElementById('date');
+        if(dateInput) {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.min = today;
+        }
+    }
+});
+
+    </script>
+</body>
+</html>
